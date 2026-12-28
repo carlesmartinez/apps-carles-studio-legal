@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BikeReady · Tu bici, siempre lista</title>
+<meta name="description" content="BikeReady es una app gratuita para Android que controla el desgaste y el mantenimiento de los componentes de tu bici. Sin cuentas, sin anuncios.">
+<meta name="theme-color" content="#0B1626">
+<link rel="icon" href="icon.webp" type="image/webp">
+<link rel="alternate" hreflang="en" href="en/">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow_condensed_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow_condensed_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+:root {
+  --noche: #0B1626;
+  --asfalto: #1D3250;
+  --cal: #EAF0F8;
+  --lima: #C5F43A;
+  --pronto: #FFB020;
+  --limite: #FF6B66;
+  --gris: #8FA3BF;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --texto: "Figtree", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--cal);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+.contenedor { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Cabecera */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(11, 22, 38, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(234, 240, 248, 0.08);
+}
+.top .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.marca { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.02em; text-decoration: none; }
+.marca span { color: var(--lima); }
+.top nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
+.top nav a { text-decoration: none; color: var(--gris); }
+.top nav a:hover { color: var(--cal); }
+
+/* Hero */
+.hero {
+  padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.etiqueta {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lima);
+  border-left: 3px solid var(--lima);
+  padding-left: 0.6rem;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(3.4rem, 9vw, 6.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  margin: 0 0 1.5rem;
+  text-transform: uppercase;
+}
+h1 em { font-style: normal; color: var(--lima); }
+.lead { font-size: 1.2rem; color: #C6D3E6; max-width: 34rem; margin: 0 0 2rem; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
+.btn-play, .btn-sec {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn-play { background: var(--lima); color: var(--noche); }
+.btn-play:hover { transform: translateY(-2px); }
+.btn-play[aria-disabled="true"] { background: var(--asfalto); color: var(--gris); cursor: default; pointer-events: none; }
+.btn-sec { border: 1px solid rgba(234, 240, 248, 0.22); color: var(--cal); }
+.btn-sec:hover { background: rgba(234, 240, 248, 0.06); }
+.nota { margin: 1.25rem 0 0; font-size: 0.92rem; color: var(--gris); }
+
+/* Teléfono de ejemplo, dibujado en HTML */
+.movil {
+  justify-self: center;
+  width: min(330px, 100%);
+  padding: 14px;
+  border-radius: 42px;
+  background: linear-gradient(160deg, #22395A, #0E1B2E);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255,255,255,0.06);
+  transform: rotate(2deg);
+}
+.pantalla {
+  background: var(--noche);
+  border-radius: 30px;
+  padding: 1.4rem 1.1rem 1.2rem;
+  min-height: 520px;
+  display: flex; flex-direction: column;
+}
+.pantalla-cab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+.pantalla-cab span { font-family: var(--display); font-size: 1.6rem; font-weight: 600; text-transform: uppercase; }
+.pantalla-cab b { font-weight: 500; font-size: 0.85rem; color: var(--gris); }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.lista li {
+  display: grid; grid-template-columns: 46px 1fr auto; gap: 0.8rem; align-items: center;
+  background: var(--asfalto); border-radius: 16px; padding: 0.7rem 0.85rem;
+}
+.lista strong { display: block; font-size: 0.98rem; font-weight: 600; }
+.lista small { color: var(--gris); font-size: 0.8rem; }
+.lista em { font-style: normal; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(234,240,248,0.08); color: var(--cal); white-space: nowrap; }
+.lista em.pronto { color: var(--pronto); background: rgba(255,176,32,0.12); }
+.lista em.limite { color: var(--limite); background: rgba(255,107,102,0.12); }
+.lista em.bien { color: var(--lima); background: rgba(197,244,58,0.12); }
+.pie-movil { margin-top: auto; padding-top: 1rem; font-size: 0.78rem; color: var(--gris); text-align: center; }
+
+/* Anillos de desgaste */
+.anillo { width: 46px; height: 46px; transform: rotate(-90deg); }
+.anillo circle { fill: none; stroke-width: 5; }
+.anillo .pista { stroke: rgba(234,240,248,0.1); }
+.anillo .arco { stroke: var(--lima); stroke-linecap: round; stroke-dasharray: 125.66; stroke-dashoffset: 125.66; transition: stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1); }
+.anillo.pronto .arco { stroke: var(--pronto); }
+.anillo.limite .arco { stroke: var(--limite); }
+.visible .anillo .arco { stroke-dashoffset: calc(125.66 * (1 - var(--p) / 100)); }
+
+/* Secciones */
+section.bloque { padding: clamp(4rem, 9vw, 7rem) 0; border-top: 1px solid rgba(234,240,248,0.08); }
+.encabezado { max-width: 42rem; margin-bottom: clamp(2.2rem, 5vw, 3.4rem); }
+h2 {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 0.95; text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+.encabezado p { color: #C6D3E6; margin: 0; font-size: 1.1rem; }
+
+/* Problema */
+.problema { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.problema p { color: #C6D3E6; margin: 0 0 1rem; }
+.cita {
+  font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  line-height: 1.05; text-transform: uppercase; color: var(--cal);
+  border-left: 4px solid var(--lima); padding-left: 1.2rem; margin: 0;
+}
+
+/* Pasos */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: paso; }
+.pasos li {
+  counter-increment: paso;
+  background: var(--asfalto); border-radius: 22px; padding: 1.8rem 1.6rem 2rem;
+  position: relative; overflow: hidden;
+}
+.pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  font-family: var(--display); font-weight: 600; font-size: 4.5rem; line-height: 1;
+  color: rgba(197,244,58,0.16); position: absolute; right: 1rem; top: 0.4rem;
+}
+.pasos h3 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; text-transform: uppercase; margin: 0 0 0.6rem; }
+.pasos p { margin: 0; color: #C6D3E6; font-size: 1rem; }
+
+/* Funciones */
+.funciones { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+.funcion { background: var(--asfalto); border-radius: 22px; padding: 1.7rem; }
+.funcion:nth-child(1) { grid-column: span 7; }
+.funcion:nth-child(2) { grid-column: span 5; }
+.funcion:nth-child(3) { grid-column: span 4; }
+.funcion:nth-child(4) { grid-column: span 4; }
+.funcion:nth-child(5) { grid-column: span 4; }
+.funcion:nth-child(6) { grid-column: 1 / -1; }
+.funcion h3 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; text-transform: uppercase; margin: 0 0 0.5rem; }
+.funcion p { margin: 0; color: #C6D3E6; font-size: 0.98rem; }
+.funcion .dato { font-family: var(--display); font-weight: 600; font-size: 3.2rem; line-height: 1; color: var(--lima); margin-bottom: 0.4rem; }
+
+/* Confianza */
+.confianza { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.confianza ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.confianza li { display: grid; grid-template-columns: 26px 1fr; gap: 0.8rem; color: #C6D3E6; }
+.confianza li::before {
+  content: ""; width: 14px; height: 8px; margin: 0.55rem 0 0 0.4rem;
+  border-left: 3px solid var(--lima); border-bottom: 3px solid var(--lima); transform: rotate(-45deg);
+}
+.confianza strong { color: var(--cal); font-weight: 600; }
+
+/* Prensa y distribuidores */
+.prensa { background: var(--cal); color: var(--noche); border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); }
+.prensa h2 { color: var(--noche); }
+.prensa .encabezado p { color: #2B3F5C; }
+.prensa-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 5vw, 3.5rem); }
+.prensa table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.prensa th, .prensa td { text-align: left; padding: 0.75rem 0; border-bottom: 1px solid rgba(11,22,38,0.12); vertical-align: top; }
+.prensa th { width: 38%; padding-right: 1rem !important; font-weight: 600; color: #2B3F5C; font-weight: 500; }
+.prensa td { font-weight: 500; }
+.prensa td a { color: var(--azul, #12304F); font-weight: 600; }
+.prensa .botones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
+.btn-tinta { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.2rem; border-radius: 12px; background: #12304F; color: var(--cal); text-decoration: none; font-weight: 600; }
+.btn-tinta.secundario { background: transparent; color: #12304F; border: 1px solid rgba(18,48,79,0.35); }
+
+/* Pie */
+footer { padding: 2.5rem 0 3.5rem; color: var(--gris); font-size: 0.92rem; border-top: 1px solid rgba(234,240,248,0.08); }
+footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+footer a { color: var(--cal); }
+
+/* Aparición suave al hacer scroll */
+.js .revelar { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .revelar.visible { opacity: 1; transform: none; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero, .problema, .confianza, .prensa-grid { grid-template-columns: 1fr; }
+  .movil { transform: none; margin-top: 1rem; }
+  .pasos { grid-template-columns: 1fr; }
+  .funciones .funcion { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 620px) {
+  .top nav a:not(.destacado) { display: none; }
+  .pantalla { min-height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .revelar { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="contenedor">
+    <a class="marca" href="#">Bike<span>Ready</span></a>
+    <nav>
+      <a href="#como">Cómo funciona</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#prensa">Para tiendas</a>
+      <a class="destacado" href="en/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="contenedor hero">
+    <div>
+      <p class="etiqueta">Gratis · Android · Sin cuentas</p>
+      <h1>Tu bici,<br><em>siempre</em> lista.</h1>
+      <p class="lead">Registra tus salidas y al abrir BikeReady ves qué componente está cerca de su límite. Y te lleva al manual oficial del fabricante con un toque.</p>
+      <div class="acciones">
+        <a id="btn-play" class="btn-play" href="#" aria-disabled="true">Próximamente en Google Play</a>
+        <a class="btn-sec" href="#como">Ver cómo funciona</a>
+      </div>
+      <p class="nota">Sin anuncios. Sin cuentas. Tus datos se quedan en tu móvil.</p>
+    </div>
+
+    <div class="movil" role="img" aria-label="Ejemplo de la pantalla de BikeReady con el desgaste de varios componentes">
+      <div class="pantalla">
+        <div class="pantalla-cab"><span>Mi MTB</span><b>4.120 km</b></div>
+        <ul class="lista" id="lista-demo">
+          <li>
+            <svg class="anillo" viewBox="0 0 46 46" style="--p:82"><circle class="pista" cx="23" cy="23" r="20"/><circle class="arco" cx="23" cy="23" r="20"/></svg>
+            <div><strong>Cadena</strong><small>2.460 de 3.000 km</small></div>
+            <em class="pronto">Pronto</em>
+          </li>
+          <li>
+            <svg class="anillo" viewBox="0 0 46 46" style="--p:35"><circle class="pista" cx="23" cy="23" r="20"/><circle class="arco" cx="23" cy="23" r="20"/></svg>
+            <div><strong>Cassette</strong><small>2.800 de 8.000 km</small></div>
+            <em class="bien">Al día</em>
+          </li>
+          <li>
+            <svg class="anillo limite" viewBox="0 0 46 46" style="--p:100"><circle class="pista" cx="23" cy="23" r="20"/><circle class="arco" cx="23" cy="23" r="20"/></svg>
+            <div><strong>Pastillas traseras</strong><small>Medición: 0,5 mm</small></div>
+            <em class="limite">Toca ya</em>
+          </li>
+          <li>
+            <svg class="anillo" viewBox="0 0 46 46" style="--p:15"><circle class="pista" cx="23" cy="23" r="20"/><circle class="arco" cx="23" cy="23" r="20"/></svg>
+            <div><strong>Neumático delantero</strong><small>750 de 5.000 km</small></div>
+            <em class="bien">Al día</em>
+          </li>
+        </ul>
+        <p class="pie-movil">Ejemplo ilustrativo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="problema">
+    <div class="contenedor problema">
+      <p class="cita revelar">Una cadena gastada acaba dañando el cassette y los platos. Lo caro no es la cadena.</p>
+      <div class="revelar">
+        <p>Las piezas de la bici se desgastan a ritmos distintos y casi nunca avisan a tiempo. Llevar la cuenta a mano en una libreta funciona hasta que se te olvida la última salida.</p>
+        <p>BikeReady guarda el historial de cada componente y calcula cuánto le queda según los kilómetros que has rodado. Así cambias la pieza cuando toca, no cuando ya ha hecho daño.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="como">
+    <div class="contenedor">
+      <div class="encabezado revelar">
+        <h2>Tres pasos.<br>Sin configurar nada.</h2>
+        <p>Das de alta tu bici con sus componentes habituales. La app ya trae los intervalos que publican los fabricantes, cuando existen.</p>
+      </div>
+      <ol class="pasos">
+        <li class="revelar">
+          <h3>Añade tu bici</h3>
+          <p>Nombre, tipo y kilómetros que ya tiene. Puedes poner una foto si quieres.</p>
+        </li>
+        <li class="revelar">
+          <h3>Registra salidas</h3>
+          <p>Introduces los kilómetros al terminar. Se suman a la bici y a todos los componentes que llevas puestos.</p>
+        </li>
+        <li class="revelar">
+          <h3>Mira qué toca</h3>
+          <p>Al abrir la app, lo que se acerca a su límite aparece marcado. Desde ahí llegas a su manual con un toque.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloque" id="funciones">
+    <div class="contenedor">
+      <div class="encabezado revelar">
+        <h2>Todo lo que tu bici necesita.</h2>
+        <p>Pensada para MTB, gravel, carretera y bici eléctrica.</p>
+      </div>
+      <div class="funciones">
+        <article class="funcion revelar">
+          <div class="dato">80 %</div>
+          <h3>Desgaste a la vista</h3>
+          <p>Cada componente muestra cuánto le queda de vida útil. Al 80 % aparece como «Pronto» y al 100 % como «Toca ya».</p>
+        </article>
+        <article class="funcion revelar">
+          <h3>Mediciones de pastillas y discos</h3>
+          <p>Anota el grosor con el calibre. BikeReady lo compara con el límite del fabricante.</p>
+        </article>
+        <article class="funcion revelar">
+          <h3>Tareas que no se olvidan</h3>
+          <p>Engrasar, limpiar o apretar, cada una con su intervalo en kilómetros, en meses o en ambos.</p>
+        </article>
+        <article class="funcion revelar">
+          <h3>Manual oficial</h3>
+          <p>Enlaza al manual de cada componente. La app no guarda copias: lo abres en el navegador.</p>
+        </article>
+        <article class="funcion revelar">
+          <h3>Historial de sustituciones</h3>
+          <p>Cuántos kilómetros duró cada pieza. Así sabes qué marca o modelo te da más vida.</p>
+        </article>
+        <article class="funcion revelar">
+          <h3>Intervalos por marca</h3>
+          <p>Elige Shimano, SRAM, RockShox, Fox o Maxxis y verás su regla de mantenimiento con la fuente indicada. Si el fabricante no publica una cifra, lo verás escrito.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="privacidad">
+    <div class="contenedor confianza">
+      <div class="revelar">
+        <h2>Tus datos se quedan en tu móvil.</h2>
+        <p>No hay cuenta que crear ni servidor que mantener. Por eso BikeReady puede ser gratis, y por eso no tienes que entregar ningún dato personal para usarla.</p>
+      </div>
+      <ul class="revelar">
+        <li><span><strong>Sin cuentas ni inicio de sesión.</strong> Abres la app y empiezas.</span></li>
+        <li><span><strong>Sin servidor.</strong> La app no envía tus datos a ningún sitio.</span></li>
+        <li><span><strong>Sin acceso a internet.</strong> No pide ningún permiso de red. Solo el navegador se conecta, cuando abres un manual.</span></li>
+        <li><span><strong>Sin anuncios y gratis.</strong> No hay compras dentro de la app.</span></li>
+        <li><span><strong>Sin copia en la nube.</strong> Si cambias de móvil, usa la transferencia directa de Android.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloque" id="prensa">
+    <div class="contenedor">
+      <div class="prensa revelar">
+        <div class="encabezado">
+          <h2>Para tiendas y distribuidores.</h2>
+          <p>Si vendes bicis o las reparas, BikeReady puede ser lo que recomiendas después de la compra: sin registrarse, sin pagar y con el mantenimiento al día.</p>
+        </div>
+        <div class="prensa-grid">
+          <div>
+            <table>
+              <tr><th>Nombre</th><td>BikeReady</td></tr>
+              <tr><th>Paquete</th><td>app.bikeready</td></tr>
+              <tr><th>Plataforma</th><td>Android 7.0 o superior</td></tr>
+              <tr><th>Idiomas</th><td>Español e inglés</td></tr>
+              <tr><th>Precio</th><td>Gratis, sin compras dentro de la app</td></tr>
+              <tr><th>Cuenta</th><td>No requiere</td></tr>
+              <tr><th>Desarrollador</th><td>Apps Carles Studio</td></tr>
+              <tr><th>Contacto</th><td><a href="mailto:apps.carles.studio@gmail.com">apps.carles.studio@gmail.com</a></td></tr>
+            </table>
+            <div class="botones">
+              <a class="btn-tinta" href="https://carlesmartinez.github.io/apps-carles-studio-legal/">Política de privacidad</a>
+            </div>
+          </div>
+          <div>
+            <p style="margin-top:0">¿Quieres que tus clientes conozcan la app? Escríbenos y te enviamos el material: capturas, icono y una versión corta de la descripción para tu tienda.</p>
+            <p>Los manuales pertenecen a sus fabricantes. BikeReady solo enlaza a ellos y no reproduce su contenido.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="contenedor">
+    <span>BikeReady · Apps Carles Studio</span>
+    <span><a href="https://carlesmartinez.github.io/apps-carles-studio-legal/">Privacidad</a> · <a href="fonts/LICENCIA.txt">Tipografías</a></span>
+  </div>
+</footer>
+
+<script>
+// Cuando la app esté publicada, pon aquí el enlace de la ficha de Play Store.
+// Mientras sea null, el botón aparece como «Próximamente» y no lleva a ningún sitio.
+const PLAY_URL = null;
+// Ejemplo: const PLAY_URL = "https://play.google.com/store/apps/details?id=app.bikeready";
+
+const btnPlay = document.getElementById("btn-play");
+if (PLAY_URL) {
+  btnPlay.href = PLAY_URL;
+  btnPlay.textContent = "Descargar en Google Play";
+  btnPlay.removeAttribute("aria-disabled");
+}
+
+// Anillos y bloques: se animan al entrar en pantalla.
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (entrada.isIntersecting) {
+      entrada.target.classList.add("visible");
+      observador.unobserve(entrada.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
+document.querySelectorAll("#lista-demo").forEach((el) => observador.observe(el));
+</script>
+
+</body>
+</html>
