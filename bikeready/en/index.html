@@ -54,7 +54,7 @@ img, svg { display: block; max-width: 100%; }
 .top .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
 .marca { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.02em; text-decoration: none; }
 .marca span { color: var(--lima); }
-.top nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
+.top nav { flex-wrap: wrap; justify-content: flex-end; display: flex; gap: 1.5rem; font-size: 0.95rem; }
 .top nav a { text-decoration: none; color: var(--gris); }
 .top nav a:hover { color: var(--cal); }
 
@@ -166,6 +166,13 @@ h2 {
   border-left: 4px solid var(--lima); padding-left: 1.2rem; margin: 0;
 }
 
+/* Beneficios */
+.beneficios { list-style: none; margin: 0; padding: 0; }
+.beneficios li { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0.5rem 3rem; padding: 1.6rem 0; border-top: 1px solid rgba(234,240,248,0.14); }
+.beneficios h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; text-transform: uppercase; margin: 0; color: var(--lima); }
+.beneficios p { margin: 0; color: #C6D3E6; }
+@media (max-width: 700px) { .beneficios li { grid-template-columns: 1fr; } }
+
 /* Pasos */
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: paso; }
 .pasos li {
@@ -251,6 +258,7 @@ footer a { color: var(--cal); }
   <div class="contenedor">
     <a class="marca" href="#">Bike<span>Ready</span></a>
     <nav>
+      <a href="#beneficios">Benefits</a>
       <a href="#como">How it works</a>
       <a href="#funciones">Features</a>
       <a href="#privacidad">Privacy</a>
@@ -311,6 +319,23 @@ footer a { color: var(--cal); }
         <p>Bike parts wear at different rates and rarely warn you in time. Keeping count in a notebook works until you forget to write down your last ride.</p>
         <p>BikeReady keeps each component's history and works out how much life it has left from the distance you've ridden. You replace a part when it's due, before it does any damage.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="beneficios">
+    <div class="contenedor">
+      <div class="encabezado revelar">
+        <h2>What's in it for you.</h2>
+        <p>Set up your bike once, then just log the distance of each ride.</p>
+      </div>
+      <ul class="beneficios">
+        <li class="revelar"><h3>Spend less on parts</h3><p>Replacing a chain in time helps the cassette and chainrings last longer, and they cost a lot more.</p></li>
+        <li class="revelar"><h3>Ride with more confidence</h3><p>Pads, rotors and tyres in plain view. Check them at home before you find out on a descent.</p></li>
+        <li class="revelar"><h3>Stop relying on memory</h3><p>When did you last change your tubeless sealant? The date and distance are saved.</p></li>
+        <li class="revelar"><h3>Know what to ask at the shop</h3><p>Show your mechanic a part's history and how long it has been on the bike.</p></li>
+        <li class="revelar"><h3>Buy better next time</h3><p>Compare how long each replacement lasted and see which brand or model is worth it.</p></li>
+        <li class="revelar"><h3>All your bikes in one place</h3><p>Mountain, road and e-bike, each with its own distance and parts.</p></li>
+      </ul>
     </div>
   </section>
 
