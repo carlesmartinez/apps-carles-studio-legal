@@ -173,6 +173,15 @@ h2 {
 .beneficios p { margin: 0; color: #C6D3E6; }
 @media (max-width: 700px) { .beneficios li { grid-template-columns: 1fr; } }
 
+/* Capturas */
+.capturas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.capturas figure { margin: 0; }
+.capturas img { width: 100%; height: auto; border-radius: 26px; border: 6px solid var(--asfalto); }
+.capturas figcaption { margin-top: 0.9rem; color: #C6D3E6; font-size: 0.95rem; }
+.capturas strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; text-transform: uppercase; color: var(--cal); margin-bottom: 0.25rem; }
+@media (max-width: 900px) { .capturas { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 0.9rem; } }
+@media (max-width: 480px) { .capturas { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; } }
+
 /* Pasos */
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: paso; }
 .pasos li {
@@ -336,6 +345,33 @@ footer a { color: var(--cal); }
         <li class="revelar"><h3>Compra mejor la próxima vez</h3><p>Compara cuánto duró cada recambio y decide qué marca o modelo te compensa.</p></li>
         <li class="revelar"><h3>Todas tus bicis en un sitio</h3><p>La de montaña, la de carretera y la eléctrica, cada una con sus kilómetros y sus piezas.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="bloque" id="pantallas">
+    <div class="contenedor">
+      <div class="encabezado revelar">
+        <h2>Así se ve en el móvil.</h2>
+        <p>Capturas reales de la app, con los datos de una bici de montaña.</p>
+      </div>
+      <div class="capturas">
+        <figure class="revelar">
+          <img src="img/bici.webp" width="720" height="1440" loading="lazy" alt="Pantalla de una bici con un esquema que marca en color las piezas que toca revisar">
+          <figcaption><strong>Tu bici, de un vistazo</strong>En el esquema se ilumina lo que pide atención.</figcaption>
+        </figure>
+        <figure class="revelar">
+          <img src="img/horquilla.webp" width="720" height="1440" loading="lazy" alt="Pantalla de la horquilla con dos servicios programados por horas">
+          <figcaption><strong>La suspensión, por horas</strong>Los servicios de la horquilla se cuentan en horas de uso.</figcaption>
+        </figure>
+        <figure class="revelar">
+          <img src="img/manual.webp" width="720" height="1440" loading="lazy" alt="Pantalla del cable del cambio con la tarea de lubricación y el enlace al manual">
+          <figcaption><strong>El manual, a un toque</strong>Qué hacer, con qué producto y el enlace del fabricante.</figcaption>
+        </figure>
+        <figure class="revelar">
+          <img src="img/datos.webp" width="720" height="1440" loading="lazy" alt="Pantalla Mis datos con el resumen de distancia, horas y mantenimientos">
+          <figcaption><strong>Tus números</strong>Distancia, horas, salidas y tareas atrasadas.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

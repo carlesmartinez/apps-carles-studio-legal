@@ -173,6 +173,15 @@ h2 {
 .beneficios p { margin: 0; color: #C6D3E6; }
 @media (max-width: 700px) { .beneficios li { grid-template-columns: 1fr; } }
 
+/* Capturas */
+.capturas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.capturas figure { margin: 0; }
+.capturas img { width: 100%; height: auto; border-radius: 26px; border: 6px solid var(--asfalto); }
+.capturas figcaption { margin-top: 0.9rem; color: #C6D3E6; font-size: 0.95rem; }
+.capturas strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; text-transform: uppercase; color: var(--cal); margin-bottom: 0.25rem; }
+@media (max-width: 900px) { .capturas { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 0.9rem; } }
+@media (max-width: 480px) { .capturas { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; } }
+
 /* Pasos */
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: paso; }
 .pasos li {
@@ -336,6 +345,33 @@ footer a { color: var(--cal); }
         <li class="revelar"><h3>Buy better next time</h3><p>Compare how long each replacement lasted and see which brand or model is worth it.</p></li>
         <li class="revelar"><h3>All your bikes in one place</h3><p>Mountain, road and e-bike, each with its own distance and parts.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="bloque" id="pantallas">
+    <div class="contenedor">
+      <div class="encabezado revelar">
+        <h2>See it on a phone.</h2>
+        <p>Real screenshots of the app (shown in Spanish), with a mountain bike's data.</p>
+      </div>
+      <div class="capturas">
+        <figure class="revelar">
+          <img src="../img/bici.webp" width="720" height="1440" loading="lazy" alt="Bike screen with a diagram highlighting the parts due for service">
+          <figcaption><strong>Your bike at a glance</strong>Parts that need attention light up on the diagram.</figcaption>
+        </figure>
+        <figure class="revelar">
+          <img src="../img/horquilla.webp" width="720" height="1440" loading="lazy" alt="Fork screen with two services scheduled by hours">
+          <figcaption><strong>Suspension, by hours</strong>Fork service is counted in hours of use.</figcaption>
+        </figure>
+        <figure class="revelar">
+          <img src="../img/manual.webp" width="720" height="1440" loading="lazy" alt="Shift cable screen with a lubrication task and a link to the manual">
+          <figcaption><strong>The manual, one tap away</strong>What to do, which product to use and the maker's link.</figcaption>
+        </figure>
+        <figure class="revelar">
+          <img src="../img/datos.webp" width="720" height="1440" loading="lazy" alt="My data screen summarising distance, hours and maintenance">
+          <figcaption><strong>Your numbers</strong>Distance, hours, rides and overdue tasks.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
