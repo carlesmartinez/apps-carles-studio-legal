@@ -285,7 +285,7 @@ footer a { color: var(--cal); }
       <h1>Your bike,<br><em>always</em> ready.</h1>
       <p class="lead">Log your rides and, when you open BikeReady, see which component is close to its limit. The manufacturer's official manual is one tap away.</p>
       <div class="acciones">
-        <a id="btn-play" class="btn-play" href="#" aria-disabled="true">Coming soon to Google Play</a>
+        <a id="btn-play" class="btn-play" href="https://play.google.com/store/apps/details?id=app.bikeready">Get it on Google Play</a>
         <a class="btn-sec" href="#como">See how it works</a>
       </div>
       <p class="nota">No ads. No accounts. Your data stays on your phone.</p>
@@ -492,18 +492,6 @@ footer a { color: var(--cal); }
 </footer>
 
 <script>
-// Once the app is published, put the Play Store link here.
-// While null, the button reads "Coming soon" and goes nowhere.
-const PLAY_URL = null;
-// Example: const PLAY_URL = "https://play.google.com/store/apps/details?id=app.bikeready";
-
-const btnPlay = document.getElementById("btn-play");
-if (PLAY_URL) {
-  btnPlay.href = PLAY_URL;
-  btnPlay.textContent = "Get it on Google Play";
-  btnPlay.removeAttribute("aria-disabled");
-}
-
 // Rings and blocks animate as they come into view.
 const observador = new IntersectionObserver((entradas) => {
   entradas.forEach((entrada) => {
